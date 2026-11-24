@@ -1,45 +1,44 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
-
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
+import React, { useState } from 'react';
+import { ActivityIndicator, StatusBar, Text, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { AppProvider, useApp } from './src/store/AppStore';
+import { AppNavigator } from './src/navigation/AppNavigator';
+import { OnboardingScreen, SplashScreen } from './src/screens/Welcome';
+import { MotionProvider } from './src/components/Motion';
+import { colors, styles } from './src/theme';
+function AppContent() {
+  const [finished, setFinished] = useState(false);
+  const { state, ready, error } = useApp();
+  if (!finished) {
+    return <SplashScreen onFinish={() => setFinished(true)} />;
+  }
+  if (!ready || error) {
+    return (
+      <View
+        style={[
+          styles.page,
+          { alignItems: 'center', justifyContent: 'center', padding: 24 },
+        ]}
+      >
+        {error ? (
+          <Text style={styles.muted}>{error}</Text>
+        ) : (
+          <ActivityIndicator color={colors.green} />
+        )}
+      </View>
+    );
+  }
+  return state.onboarded ? <AppNavigator /> : <OnboardingScreen />;
+}
+export default function App() {
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+    <SafeAreaProvider style={styles.page}>
+      <StatusBar barStyle="light-content" backgroundColor={colors.bg} />
+      <MotionProvider>
+        <AppProvider>
+          <AppContent />
+        </AppProvider>
+      </MotionProvider>
     </SafeAreaProvider>
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;

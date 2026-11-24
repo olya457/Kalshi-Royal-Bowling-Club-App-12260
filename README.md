@@ -1,97 +1,50 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Royal Bowling Club
 
-# Getting Started
+React Native + TypeScript mobile app with React Navigation. All imagery is bundled from `src/assets`.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Run
 
-## Step 1: Start Metro
-
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
-
-To start the Metro dev server, run the following command from the root of your React Native project:
+Use Node 22.11 or newer.
 
 ```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
-```
-
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+npm install
+cd ios && pod install && cd ..
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+For Android, start an emulator and run `npm run android`. Start Metro separately with `npm start` if needed.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## Features
 
-## Step 3: Modify your app
+- Four-second WebView loading animation and three onboarding pages.
+- Seven lane types, date and time validation, 60/90/120-minute sessions, player limits, local overlap detection, booking QR codes and cancellation history.
+- Twenty food items, category and text search, customization, quantities, persistent cart, order QR codes and cancellation history.
+- Twenty self-reported challenges, one-time XP awards, levels and achievements.
+- Indoor map with category filters, selectable locations, panning, zoom and reset.
+- Eight supplied tournaments, detail pages and personal notes. Participant and result lists start empty.
+- English-language learning resources from USBC and National Bowling Academy, with search, media filters, bookmarks and explored status.
+- Window-size-driven grids, compact layouts, landscape onboarding and support for resizing while navigating. iOS uses the UIScene lifecycle for current SDK compatibility.
+- Screen transitions, bowling motion and button feedback that respect Reduce Motion.
+- AsyncStorage persistence for user-created records, onboarding, cart, challenge progress and tournament notes.
 
-Now that you have successfully run the app, let's make changes!
+## Structure
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+- `src/components`: shared buttons, fields and page layout.
+- `src/navigation`: typed stack routes and six responsive tabs, with a sidebar on wide windows.
+- `src/screens`: feature screens and onboarding.
+- `src/data`: supplied catalogs and local image mappings.
+- `src/store`: persistent application state and serialized writes.
+- `src/utils`: booking validation.
+- `src/theme.ts`: shared colors and styles.
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## Verification
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+```sh
+npx tsc --noEmit
+npm run lint
+npm test -- --runInBand
+```
 
-## Congratulations! :tada:
+Bookings and orders are local records. There is no remote availability, restaurant submission, payment, club registration or live scoring integration. QR codes identify locally saved records and do not constitute server-issued tickets. Challenge completion is entered by the user. Connecting a club backend is required for synchronized real-world fulfillment.
 
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Learning links: https://bowl.com/fundamentals, https://bowl.com/welcome/coaching-tips, https://bowl.com/the-approach, https://bowl.com/keeping-score, https://bowl.com/bowling-etiquette and the National Bowling Academy ball-fit video. Publisher references checked on November 24, 2026.

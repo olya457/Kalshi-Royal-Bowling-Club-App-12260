@@ -5,31 +5,42 @@ import ReactAppDependencyProvider
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
-  var window: UIWindow?
-
   var reactNativeDelegate: ReactNativeDelegate?
   var reactNativeFactory: RCTReactNativeFactory?
+  var initialLaunchOptions: [UIApplication.LaunchOptionsKey: Any]?
 
   func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
   ) -> Bool {
     let delegate = ReactNativeDelegate()
-    let factory = RCTReactNativeFactory(delegate: delegate)
     delegate.dependencyProvider = RCTAppDependencyProvider()
-
     reactNativeDelegate = delegate
-    reactNativeFactory = factory
+    reactNativeFactory = RCTReactNativeFactory(delegate: delegate)
+    initialLaunchOptions = launchOptions
+    return true
+  }
+}
 
-    window = UIWindow(frame: UIScreen.main.bounds)
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+  var window: UIWindow?
 
+  func scene(
+    _ scene: UIScene,
+    willConnectTo session: UISceneSession,
+    options connectionOptions: UIScene.ConnectionOptions
+  ) {
+    guard let windowScene = scene as? UIWindowScene,
+          let appDelegate = UIApplication.shared.delegate as? AppDelegate,
+          let factory = appDelegate.reactNativeFactory else { return }
+    let sceneWindow = UIWindow(windowScene: windowScene)
+    window = sceneWindow
     factory.startReactNative(
       withModuleName: "KalshiRoyalBowlingClubApp",
-      in: window,
-      launchOptions: launchOptions
+      in: sceneWindow,
+      launchOptions: appDelegate.initialLaunchOptions
     )
-
-    return true
+    sceneWindow.makeKeyAndVisible()
   }
 }
 
