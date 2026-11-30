@@ -5,11 +5,11 @@ export const tabBarHeight = 68;
 export const tabContentPadding = tabBarBottom + tabBarHeight + 20;
 export const tabBarStyle = StyleSheet.create({
   panel: {
-    backgroundColor: '#0c191f',
+    backgroundColor: colors.surface,
     borderWidth: 1,
     borderTopWidth: 1,
-    borderColor: '#35514f',
-    borderTopColor: '#35514f',
+    borderColor: colors.border,
+    borderTopColor: colors.border,
     borderRadius: 24,
     paddingTop: 0,
     paddingBottom: 0,
@@ -34,5 +34,5 @@ export const tabBarStyle = StyleSheet.create({
     marginBottom: 20,
     paddingVertical: 12,
   },
-  activeIcon: { backgroundColor: '#123e33', borderColor: colors.green },
+  activeIcon: { backgroundColor: colors.selected, borderColor: colors.accent },
 });

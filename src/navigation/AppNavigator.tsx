@@ -101,7 +101,7 @@ export function AppNavigator() {
           ...DarkTheme.colors,
           background: colors.bg,
           card: colors.surface,
-          primary: colors.green,
+          primary: colors.accent,
           border: colors.border,
           text: colors.text,
         },
@@ -117,7 +117,7 @@ export function AppNavigator() {
           tabBarShowLabel: false,
           tabBarAccessibilityLabel: route.name,
           tabBarHideOnKeyboard: true,
-          tabBarActiveTintColor: colors.green,
+          tabBarActiveTintColor: colors.accent,
           tabBarInactiveTintColor: colors.muted,
           tabBarStyle: [
             tabBarStyle.panel,

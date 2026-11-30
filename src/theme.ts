@@ -1,13 +1,16 @@
 import { StyleSheet } from 'react-native';
 export const colors = {
-  bg: '#070f13',
-  surface: '#101b22',
-  raised: '#192a30',
-  border: '#2c424b',
-  text: '#f6f8fa',
-  muted: '#a1b3bb',
-  green: '#00cda0',
-  gold: '#e6c77e',
+  bg: '#081f52',
+  surface: '#102f68',
+  raised: '#193e7c',
+  border: '#365b96',
+  text: '#f5f9ff',
+  muted: '#b8cceb',
+  accent: '#72d7ff',
+  accentEnd: '#42b9f5',
+  onAccent: '#061b40',
+  selected: '#174d87',
+  gold: '#ffdb91',
 };
 export const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.bg },
@@ -34,7 +37,7 @@ export const styles = StyleSheet.create({
   text: { color: colors.text, fontSize: 14, lineHeight: 22 },
   muted: { color: colors.muted, fontSize: 14, lineHeight: 24 },
   eyebrow: {
-    color: colors.green,
+    color: colors.accent,
     fontSize: 11,
     letterSpacing: 2,
     lineHeight: 18,

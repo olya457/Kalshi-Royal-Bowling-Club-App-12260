@@ -37,10 +37,10 @@ export const lanes = [
   },
   {
     id: 'lane-3',
-    name: 'Royal VIP Lane',
-    subtitle: 'Exclusive Bowling in Royal Style',
+    name: 'Perfect Strike VIP Lane',
+    subtitle: 'Exclusive Bowling in Perfect Strike Style',
     description:
-      'Discover a premium bowling experience in the exclusive Royal VIP Zone. This private bowling area combines professional lanes, elegant interior design, comfortable lounge seating, and enhanced entertainment facilities. Royal VIP Lane is designed for visitors who prefer additional space, privacy, and a sophisticated atmosphere. Enjoy bowling with a group of up to eight players while relaxing in a dedicated premium seating area.',
+      'Discover a premium bowling experience in the exclusive Perfect Strike VIP Zone. This private bowling area combines professional lanes, elegant interior design, comfortable lounge seating, and enhanced entertainment facilities. Perfect Strike VIP Lane is designed for visitors who prefer additional space, privacy, and a sophisticated atmosphere. Enjoy bowling with a group of up to eight players while relaxing in a dedicated premium seating area.',
     features: [
       'Exclusive VIP Area — Private bowling environment separated from the main playing zones.',
       'Premium Equipment — High-quality bowling balls and professional lane accessories.',
@@ -52,7 +52,7 @@ export const lanes = [
     ],
     capacity: 8,
     price: 55,
-    zone: 'Royal VIP Zone',
+    zone: 'Perfect Strike VIP Zone',
   },
   {
     id: 'lane-4',
@@ -130,13 +130,13 @@ export const lanes = [
 export const foods = [
   {
     id: 'food-1',
-    name: 'Royal Strike Burger',
+    name: 'Perfect Strike Strike Burger',
     price: 18,
     portion: '350 g',
     description:
-      'A juicy grilled beef patty topped with melted cheddar cheese, fresh lettuce, ripe tomatoes, and signature Royal sauce, served in a toasted brioche bun.',
+      'A juicy grilled beef patty topped with melted cheddar cheese, fresh lettuce, ripe tomatoes, and signature Perfect Strike sauce, served in a toasted brioche bun.',
     ingredients:
-      'Beef patty, cheddar cheese, lettuce, tomato, brioche bun, Royal sauce.',
+      'Beef patty, cheddar cheese, lettuce, tomato, brioche bun, Perfect Strike sauce.',
     allergens: 'Gluten, milk, eggs, mustard.',
     category: 'Burgers',
   },
@@ -200,7 +200,7 @@ export const foods = [
   },
   {
     id: 'food-7',
-    name: 'Royal Margherita',
+    name: 'Perfect Strike Margherita',
     price: 18,
     portion: '450 g',
     description:
@@ -258,7 +258,7 @@ export const foods = [
   },
   {
     id: 'food-12',
-    name: 'Royal French Fries',
+    name: 'Perfect Strike French Fries',
     price: 8,
     portion: '200 g',
     description:
@@ -303,7 +303,7 @@ export const foods = [
   },
   {
     id: 'food-16',
-    name: 'Royal Blue Lemonade',
+    name: 'Perfect Strike Blue Lemonade',
     price: 8,
     portion: '400 ml',
     description:

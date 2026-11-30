@@ -39,7 +39,7 @@ const zones = [
     image: laneImages[1],
   },
   {
-    name: 'Royal VIP Zone',
+    name: 'Perfect Strike VIP Zone',
     category: 'Bowling Lanes',
     x: 73,
     y: 30,
@@ -47,7 +47,7 @@ const zones = [
     image: laneImages[2],
   },
   {
-    name: 'Royal Restaurant',
+    name: 'Perfect Strike Restaurant',
     category: 'Food & Drinks',
     x: 28,
     y: 65,
@@ -75,7 +75,7 @@ const zones = [
     category: 'Bowling Lanes',
     x: 50,
     y: 48,
-    description: 'The competition floor for Royal club events.',
+    description: 'The competition floor for Perfect Strike club events.',
     image: laneImages[0],
   },
   {
@@ -121,7 +121,7 @@ export function ClubMapScreen() {
   return (
     <Page scrollRef={scrollRef}>
       <Intro
-        title="Explore Royal Bowling Club"
+        title="Explore Perfect Strike Club"
         description="Your guide to every corner of the club. No GPS needed."
       />
       <Chips
@@ -172,16 +172,16 @@ export function ClubMapScreen() {
                     width: 36,
                     borderRadius: 18,
                     backgroundColor:
-                      zone.name === z.name ? colors.green : '#15382c',
+                      zone.name === z.name ? colors.accent : colors.selected,
                     borderWidth: 1,
-                    borderColor: '#a2c9b3',
+                    borderColor: colors.accent,
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}
                 >
                   <MapPin
                     size={18}
-                    color={zone.name === z.name ? '#041d16' : 'white'}
+                    color={zone.name === z.name ? colors.onAccent : 'white'}
                   />
                 </Pressable>
               ))}

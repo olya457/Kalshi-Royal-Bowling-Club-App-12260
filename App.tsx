@@ -23,7 +23,7 @@ function AppContent() {
         {error ? (
           <Text style={styles.muted}>{error}</Text>
         ) : (
-          <ActivityIndicator color={colors.green} />
+          <ActivityIndicator color={colors.accent} />
         )}
       </View>
     );

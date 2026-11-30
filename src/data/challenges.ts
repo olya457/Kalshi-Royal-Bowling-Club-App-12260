@@ -28,7 +28,7 @@ const entries: [string, string, string, number, string][] = [
     'Make 5 strikes in one game.',
   ],
   [
-    'Royal Strike Master',
+    'Perfect Strike Strike Master',
     'Achieve five consecutive strikes in a single game and demonstrate exceptional consistency.',
     'Expert',
     300,
@@ -126,7 +126,7 @@ const entries: [string, string, string, number, string][] = [
     'Score 150 or more points in one game.',
   ],
   [
-    'Royal Score Challenge',
+    'Perfect Strike Score Challenge',
     'Reach 200 points in one complete bowling game to demonstrate advanced scoring ability.',
     'Expert',
     300,

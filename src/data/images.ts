@@ -1,6 +1,6 @@
 export const images = {
   entrance: require('../assets/royal-entrance.png'),
-  splash: require('../assets/royal-splash-background.png'),
+  splash: require('../assets/perfect-strike-splash.png'),
   lounge: require('../assets/royal-lounge.png'),
   exterior: require('../assets/royal-exterior.png'),
   logo: require('../assets/royal-bowling-logo.png'),

@@ -67,7 +67,9 @@ export function Button({
       >
         <LinearGradient
           colors={
-            outline ? [colors.surface, colors.surface] : ['#00d7ab', '#00bd91']
+            outline
+              ? [colors.surface, colors.surface]
+              : [colors.accent, colors.accentEnd]
           }
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
@@ -78,7 +80,7 @@ export function Button({
         >
           <Text
             style={{
-              color: outline ? colors.text : '#031b15',
+              color: outline ? colors.text : colors.onAccent,
               fontSize: 14,
               fontWeight: '600',
               textAlign: 'center',
@@ -110,23 +112,23 @@ export function Page({
     <SafeAreaView edges={['top', 'left', 'right']} style={s.page}>
       <View style={u.header}>
         <View style={u.logo}>
-          <Trophy size={21} color={colors.green} />
+          <Trophy size={21} color={colors.accent} />
         </View>
         <View style={{ flex: 1 }}>
           <Text
             style={{
               color: colors.text,
               fontSize: 18,
-              letterSpacing: 2,
+              letterSpacing: 1,
               fontWeight: '700',
             }}
           >
-            ROYAL
+            Perfect Strike
           </Text>
           <Text
             style={{ color: colors.muted, fontSize: 10, letterSpacing: 2.5 }}
           >
-            BOWLING CLUB
+            Club
           </Text>
         </View>
         {layout.compact ? (
@@ -171,10 +173,10 @@ export function Page({
             }}
           >
             <Text style={s.small}>
-              ROYAL BOWLING CLUB / A better way to play.
+              Perfect Strike Club / A better way to play.
             </Text>
             <Text style={s.small}>
-              Organized by Kalshi · Independent club concept
+              Perfect Strike Club · Independent club concept
             </Text>
           </View>
         </ScrollView>
@@ -221,14 +223,14 @@ export function Chips({
           style={[
             u.chip,
             v === value && {
-              backgroundColor: '#07352e',
-              borderColor: '#008b70',
+              backgroundColor: colors.selected,
+              borderColor: colors.accent,
             },
           ]}
         >
           <Text
             style={{
-              color: v === value ? colors.green : colors.muted,
+              color: v === value ? colors.accent : colors.muted,
               fontSize: 13,
             }}
           >
@@ -258,7 +260,7 @@ export function Field({ label, ...props }: TextInputProps & { label: string }) {
     <View style={{ gap: 8 }}>
       <Text style={s.text}>{label}</Text>
       <TextInput
-        placeholderTextColor="#71858e"
+        placeholderTextColor={colors.muted}
         {...props}
         style={[s.input, props.style]}
       />
@@ -303,15 +305,15 @@ const u = StyleSheet.create({
     paddingVertical: 20,
     borderBottomWidth: 1,
     borderColor: colors.border,
-    backgroundColor: '#0c161c',
+    backgroundColor: colors.surface,
   },
   logo: {
     height: 44,
     width: 44,
     borderRadius: 22,
     borderWidth: 1,
-    borderColor: '#00856c',
-    backgroundColor: '#0c2925',
+    borderColor: colors.border,
+    backgroundColor: colors.selected,
     alignItems: 'center',
     justifyContent: 'center',
   },

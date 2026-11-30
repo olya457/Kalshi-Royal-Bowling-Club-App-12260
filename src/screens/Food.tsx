@@ -38,14 +38,14 @@ export function FoodScreen({ navigation }: Props<'Home'>) {
   return (
     <Page wide>
       <Intro
-        title="Royal food menu"
+        title="Perfect Strike food menu"
         description="Great food. Refreshing drinks. The perfect game-day pairing."
       />
       <View style={s.card}>
         <Image source={foodImages[0]} style={[s.hero, { height: 230 }]} />
         <View style={s.pad}>
           <Text style={s.eyebrow}>FUEL YOUR NEXT STRIKE</Text>
-          <Text style={s.title}>Big flavors. Royal appetite.</Text>
+          <Text style={s.title}>Big flavors. Perfect Strike appetite.</Text>
         </View>
       </View>
       <Field
@@ -88,7 +88,7 @@ export function FoodScreen({ navigation }: Props<'Home'>) {
                   style={{ width: '100%', height: 160 }}
                 />
                 <View style={s.pad}>
-                  <Text style={{ color: colors.green, fontSize: 12 }}>
+                  <Text style={{ color: colors.accent, fontSize: 12 }}>
                     {f.category}
                   </Text>
                   <Text style={[s.text, { fontWeight: '600', minHeight: 44 }]}>
@@ -310,7 +310,7 @@ export function OrdersScreen({ navigation }: Props<'Orders'>) {
             .filter(o => o.cancelled === history)
             .map(o => (
               <View key={o.id} style={[s.card, s.pad]}>
-                <Text style={s.heading}>Royal Restaurant</Text>
+                <Text style={s.heading}>Perfect Strike Restaurant</Text>
                 <Text style={s.eyebrow}>
                   {o.cancelled ? 'CANCELLED' : 'SAVED'}
                 </Text>
@@ -375,7 +375,7 @@ export function ReceiptScreen({ navigation, route }: Props<'Receipt'>) {
       ) : (
         <>
           <View style={s.center}>
-            <Text style={{ fontSize: 42, color: colors.green }}>✓</Text>
+            <Text style={{ fontSize: 42, color: colors.accent }}>✓</Text>
             <Text style={s.eyebrow}>
               {record.cancelled ? 'CANCELLED' : 'SAVED ON THIS DEVICE'}
             </Text>
@@ -417,7 +417,7 @@ export function ReceiptScreen({ navigation, route }: Props<'Receipt'>) {
             <Text style={s.heading}>
               {kind === 'booking'
                 ? lanes.find(l => l.id === b?.laneId)?.name
-                : 'Royal Restaurant'}
+                : 'Perfect Strike Restaurant'}
             </Text>
             {kind === 'booking' && b ? (
               <Text style={[s.muted, { textAlign: 'center' }]}>

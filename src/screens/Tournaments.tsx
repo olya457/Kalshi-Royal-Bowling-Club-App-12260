@@ -19,10 +19,10 @@ export function TournamentsScreen({ navigation }: Props<'Home'>) {
   return (
     <Page wide>
       <Intro
-        title="Royal bowling tournaments"
+        title="Perfect Strike bowling tournaments"
         description="Big games. Unforgettable moments. Follow the competition."
       />
-      <LinearGradient colors={['#3b3221', '#132024']} style={[s.card, s.pad]}>
+      <LinearGradient colors={[colors.selected, colors.surface]} style={[s.card, s.pad]}>
         <View style={s.row}>
           <Trophy size={65} color={colors.gold} />
           <View style={{ flex: 1, gap: 12 }}>
@@ -30,7 +30,7 @@ export function TournamentsScreen({ navigation }: Props<'Home'>) {
               THE STAGE IS SET
             </Text>
             <Text style={s.title}>Where legends roll.</Text>
-            <Text style={s.muted}>Follow the Royal championship season.</Text>
+            <Text style={s.muted}>Follow the Perfect Strike championship season.</Text>
           </View>
         </View>
       </LinearGradient>
@@ -98,7 +98,7 @@ export function TournamentScreen({ navigation, route }: Props<'Tournament'>) {
         source={laneImages[t.image]}
         style={[s.hero, { borderRadius: 16 }]}
       />
-      <Text style={s.eyebrow}>ROYAL CHAMPIONSHIP SEASON</Text>
+      <Text style={s.eyebrow}>PERFECT STRIKE CHAMPIONSHIP SEASON</Text>
       <Text style={s.title}>{t.name}</Text>
       <Text style={s.muted}>{t.description}</Text>
       <View style={[s.card, s.pad]}>

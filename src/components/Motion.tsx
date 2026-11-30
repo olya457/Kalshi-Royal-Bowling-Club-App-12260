@@ -187,7 +187,7 @@ const motion = StyleSheet.create({
     width: 17,
     height: 17,
     borderRadius: 9,
-    backgroundColor: colors.green,
+    backgroundColor: colors.accent,
   },
   hole: {
     position: 'absolute',

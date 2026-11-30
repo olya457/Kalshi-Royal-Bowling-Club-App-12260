@@ -32,15 +32,15 @@ export function LanesScreen({ navigation }: Props<'Home'>) {
       />
       <View style={s.card}>
         <Image source={images.lounge} style={s.hero} />
-        <View style={[s.pad, { backgroundColor: '#102923' }]}>
+        <View style={[s.pad, { backgroundColor: colors.surface }]}>
           <Text style={s.eyebrow}>NOT JUST A GAME. AN EXPERIENCE.</Text>
           <Text style={[s.title, { fontSize: 32, lineHeight: 39 }]}>
             Your next great night{'\n'}starts with a{' '}
-            <Text style={{ color: colors.green }}>strike.</Text>
+            <Text style={{ color: colors.accent }}>strike.</Text>
           </Text>
           <Text style={s.muted}>
             From classic frames to VIP nights. Find your lane, bring your
-            people, and make it a Royal occasion.
+            people, and make it a Perfect Strike occasion.
           </Text>
           <Button
             title="Find your lane  →"
@@ -96,7 +96,7 @@ export function LaneScreen({ route, navigation }: Props<'Lane'>) {
           style={{ flex: 1, height: 100, borderRadius: 12 }}
         />
       </View>
-      <Text style={s.eyebrow}>THE ROYAL EXPERIENCE</Text>
+      <Text style={s.eyebrow}>THE PERFECT STRIKE EXPERIENCE</Text>
       <Text style={s.title}>{lane.name}</Text>
       <Text style={s.muted}>{lane.description}</Text>
       <Text style={s.muted}>
@@ -105,7 +105,7 @@ export function LaneScreen({ route, navigation }: Props<'Lane'>) {
       <Text style={s.heading}>Everything you need to play</Text>
       {lane.features.map(f => (
         <Text key={f} style={s.muted}>
-          <Text style={{ color: colors.green }}>✓ </Text>
+          <Text style={{ color: colors.accent }}>✓ </Text>
           {f}
         </Text>
       ))}
@@ -196,7 +196,7 @@ export function ReserveScreen({ route, navigation }: Props<'Reserve'>) {
           <Text style={s.muted}>
             {duration} minutes · {players} players
           </Text>
-          <Text style={[s.heading, { color: colors.green }]}>
+          <Text style={[s.heading, { color: colors.accent }]}>
             {total} credits
           </Text>
         </View>

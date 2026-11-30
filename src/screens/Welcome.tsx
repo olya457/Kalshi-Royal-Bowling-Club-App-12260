@@ -15,7 +15,7 @@ import { Button } from '../components/UI';
 import { styles as s, colors } from '../theme';
 import { Entrance } from '../components/Motion';
 import { useApp } from '../store/AppStore';
-const html = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;background:transparent;overflow:hidden}.track{margin:18px auto;width:128px;height:4px;border-radius:4px;background:#1d4540;overflow:hidden}.fill{height:100%;background:#00dcad;transform-origin:left;animation:load 4s linear forwards}@keyframes load{from{transform:scaleX(0)}to{transform:scaleX(1)}}@media(prefers-reduced-motion:reduce){.fill{animation:none}}</style></head><body><div class="track"><div class="fill"></div></div><script>setTimeout(function(){window.ReactNativeWebView.postMessage('finished')},4000)</script></body></html>`;
+const html = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;background:transparent;overflow:hidden}.track{margin:18px auto;width:128px;height:4px;border-radius:4px;background:${colors.border};overflow:hidden}.fill{height:100%;background:${colors.accent};transform-origin:left;animation:load 4s linear forwards}@keyframes load{from{transform:scaleX(0)}to{transform:scaleX(1)}}@media(prefers-reduced-motion:reduce){.fill{animation:none}}</style></head><body><div class="track"><div class="fill"></div></div><script>setTimeout(function(){window.ReactNativeWebView.postMessage('finished')},4000)</script></body></html>`;
 export function SplashScreen({ onFinish }: { onFinish: () => void }) {
   const { width, height } = useWindowDimensions();
   const done = useRef(false);
@@ -30,9 +30,9 @@ export function SplashScreen({ onFinish }: { onFinish: () => void }) {
     return () => clearTimeout(timer);
   });
   return (
-    <ImageBackground source={images.splash} style={s.page}>
+    <View style={s.page}>
       <LinearGradient
-        colors={['#00000022', '#07101455', '#070f13ee']}
+        colors={[colors.surface, colors.bg, colors.bg]}
         style={{
           flex: 1,
           justifyContent: 'center',
@@ -41,7 +41,7 @@ export function SplashScreen({ onFinish }: { onFinish: () => void }) {
         }}
       >
         <Image
-          source={images.logo}
+          source={images.splash}
           style={{
             width: Math.min(width - 32, height * 0.5, 370),
             height: Math.min(width - 32, height * 0.5, 370),
@@ -58,8 +58,8 @@ export function SplashScreen({ onFinish }: { onFinish: () => void }) {
             alignItems: 'center',
           }}
         >
-          <Text style={[s.heading, { letterSpacing: 3, textAlign: 'center' }]}>
-            ROYAL BOWLING CLUB
+          <Text style={[s.heading, { letterSpacing: 1, textAlign: 'center' }]}>
+            Perfect Strike Club
           </Text>
           <WebView
             source={{ html }}
@@ -74,17 +74,17 @@ export function SplashScreen({ onFinish }: { onFinish: () => void }) {
             style={{ width: 180, height: 42, backgroundColor: 'transparent' }}
             containerStyle={{ flex: 0, height: 42 }}
           />
-          <Text style={s.small}>Organized by Kalshi</Text>
+          <Text style={s.small}>Make every frame count</Text>
         </View>
       </LinearGradient>
-    </ImageBackground>
+    </View>
   );
 }
 const slides = [
   {
     image: images.entrance,
     tag: 'YOUR NEXT GREAT NIGHT',
-    title: 'Welcome to Royal Bowling',
+    title: 'Welcome to Perfect Strike Club',
     description:
       'Discover a premium bowling club with modern lanes, exciting challenges, delicious food, and exclusive entertainment.',
   },
@@ -100,7 +100,7 @@ const slides = [
     tag: 'MAKE EVERY FRAME COUNT',
     title: 'More Than Bowling',
     description:
-      'Complete bowling challenges, explore the club map, and discover exciting tournaments at Royal Bowling Club.',
+      'Complete bowling challenges, explore the club map, and discover exciting tournaments at Perfect Strike Club.',
   },
 ];
 export function OnboardingScreen() {
@@ -128,12 +128,12 @@ export function OnboardingScreen() {
             }}
           >
             <LinearGradient
-              colors={['#00000055', '#070f1300', '#070f13']}
+              colors={['#081f5299', '#081f5200', colors.bg]}
               style={{ flex: 1, padding: 24, justifyContent: 'space-between' }}
             >
               <View style={s.between}>
                 <Text style={[s.text, { fontSize: 11, letterSpacing: 2 }]}>
-                  ♜ ROYAL BOWLING CLUB
+                  ♜ Perfect Strike Club
                 </Text>
                 <Button title="×" outline onPress={finish} />
               </View>
@@ -162,7 +162,7 @@ export function OnboardingScreen() {
                       width: i === index ? 32 : 12,
                       borderRadius: 4,
                       backgroundColor:
-                        i === index ? colors.green : colors.border,
+                        i === index ? colors.accent : colors.border,
                     }}
                   />
                 ))}
@@ -197,7 +197,7 @@ export function OnboardingScreen() {
               </View>
             </View>
             <Text style={[s.small, { textAlign: 'center' }]}>
-              Organized by Kalshi{'\n'}Independent club concept · No account
+              Perfect Strike Club{'\n'}Independent club concept · No account
               needed
             </Text>
           </View>

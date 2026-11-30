@@ -29,8 +29,8 @@ export function LearnScreen({ navigation }: Props<'Home'>) {
       />
       <View style={[s.card, s.pad]}>
         <View style={s.row}>
-          <BookOpen size={30} color={colors.green} />
-          <Text style={s.heading}>Royal learning club</Text>
+          <BookOpen size={30} color={colors.accent} />
+          <Text style={s.heading}>Perfect Strike learning club</Text>
         </View>
         <Text style={s.muted}>
           {state.readResources.length} explored · {state.savedResources.length}{' '}
@@ -63,9 +63,9 @@ export function LearnScreen({ navigation }: Props<'Home'>) {
                   {resource.kind.toUpperCase()} · ENGLISH
                 </Text>
                 {resource.kind === 'Video' ? (
-                  <Play color={colors.green} size={20} />
+                  <Play color={colors.accent} size={20} />
                 ) : (
-                  <BookOpen color={colors.green} size={20} />
+                  <BookOpen color={colors.accent} size={20} />
                 )}
               </View>
               <Text style={s.heading}>{resource.title}</Text>
@@ -74,7 +74,7 @@ export function LearnScreen({ navigation }: Props<'Home'>) {
                 {resource.publisher} · {resource.topic}
               </Text>
               {state.savedResources.includes(resource.id) && (
-                <BookmarkCheck color={colors.green} size={19} />
+                <BookmarkCheck color={colors.accent} size={19} />
               )}
               <Button
                 title={

@@ -23,9 +23,9 @@ export function ChallengesScreen({ navigation }: Props<'Home'>) {
         title="Bowling challenges"
         description="Every frame is a chance to become a little more legendary."
       />
-      <LinearGradient colors={['#153d32', '#111b22']} style={[s.card, s.pad]}>
+      <LinearGradient colors={[colors.selected, colors.surface]} style={[s.card, s.pad]}>
         <View style={s.row}>
-          <Shield color={colors.green} size={54} />
+          <Shield color={colors.accent} size={54} />
           <View style={{ flex: 1 }}>
             <Text style={s.eyebrow}>LEVEL {Math.floor(xp / 200) + 1}</Text>
             <Text style={s.heading}>
@@ -33,7 +33,7 @@ export function ChallengesScreen({ navigation }: Props<'Home'>) {
                 ? 'Bowling Rookie'
                 : xp < 1000
                 ? 'Strike Seeker'
-                : 'Royal Bowler'}
+                : 'Perfect Strike Bowler'}
             </Text>
             <Text style={s.small}>
               {xp} XP · {count}/20 challenges completed
@@ -52,7 +52,7 @@ export function ChallengesScreen({ navigation }: Props<'Home'>) {
             style={{
               width: `${(xp % 200) / 2}%`,
               height: 7,
-              backgroundColor: colors.green,
+              backgroundColor: colors.accent,
             }}
           />
         </View>
@@ -77,8 +77,8 @@ export function ChallengesScreen({ navigation }: Props<'Home'>) {
           .map(c => (
             <View key={c.id} style={[s.card, s.pad]}>
               <View style={s.between}>
-                <Target color={colors.green} size={32} />
-                <Text style={{ color: colors.green }}>+{c.reward} XP</Text>
+                <Target color={colors.accent} size={32} />
+                <Text style={{ color: colors.accent }}>+{c.reward} XP</Text>
               </View>
               <Text style={s.small}>
                 {c.category} challenge · {c.difficulty}
@@ -107,10 +107,10 @@ export function ChallengeScreen({ navigation, route }: Props<'Challenge'>) {
   return (
     <Page back="Challenges" onBack={() => navigation.goBack()}>
       <LinearGradient
-        colors={['#164538', '#101a22']}
+        colors={[colors.selected, colors.surface]}
         style={[s.card, s.center, { padding: 50 }]}
       >
-        <Target color={colors.green} size={100} />
+        <Target color={colors.accent} size={100} />
       </LinearGradient>
       <Text style={s.eyebrow}>
         {c.category.toUpperCase()} · {c.difficulty.toUpperCase()}
@@ -124,7 +124,7 @@ export function ChallengeScreen({ navigation, route }: Props<'Challenge'>) {
       </Text>
       <View style={[s.card, s.pad, s.between]}>
         <Text style={s.text}>Reward</Text>
-        <Text style={{ color: colors.green }}>+{c.reward} XP</Text>
+        <Text style={{ color: colors.accent }}>+{c.reward} XP</Text>
       </View>
       <Text style={s.muted}>
         Progress: {status === 'completed' ? 1 : 0} / 1 completed
@@ -181,7 +181,7 @@ export function AchievementsScreen({ navigation }: Props<'Achievements'>) {
         .every(c => progress[c.id] === 'completed'),
     ],
     ['Challenge Explorer', 'Complete five challenges.', completed >= 5],
-    ['Royal Champion', 'Reach 2,000 XP.', totalXP(progress) >= 2000],
+    ['Perfect Strike Champion', 'Reach 2,000 XP.', totalXP(progress) >= 2000],
   ];
   return (
     <Page wide back="Challenges" onBack={() => navigation.goBack()}>
@@ -195,11 +195,11 @@ export function AchievementsScreen({ navigation }: Props<'Achievements'>) {
               s.card,
               s.pad,
               unlocked
-                ? { backgroundColor: '#12382c', borderColor: colors.green }
+                ? { backgroundColor: colors.selected, borderColor: colors.accent }
                 : {},
             ]}
           >
-            <Trophy size={35} color={unlocked ? colors.green : colors.muted} />
+            <Trophy size={35} color={unlocked ? colors.accent : colors.muted} />
             <Text style={s.heading}>{title}</Text>
             <Text style={s.muted}>{description}</Text>
             <Text style={s.eyebrow}>{unlocked ? 'UNLOCKED ✓' : 'LOCKED'}</Text>

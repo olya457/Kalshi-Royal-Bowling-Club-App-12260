@@ -1,9 +1,9 @@
 export const tournaments = [
   {
-    name: 'Royal Strike Championship',
+    name: 'Perfect Strike Strike Championship',
     date: '2026-12-12',
     time: '17:00',
-    zone: 'Royal Tournament Arena',
+    zone: 'Perfect Strike Tournament Arena',
     description:
       "The club's signature championship featuring skilled bowlers competing across qualifying rounds and an exciting final match.",
     participants: '24 Players',
@@ -22,10 +22,10 @@ export const tournaments = [
     image: 1,
   },
   {
-    name: 'Royal VIP Bowling Cup',
+    name: 'Perfect Strike VIP Bowling Cup',
     date: '2026-12-18',
     time: '18:30',
-    zone: 'Royal VIP Zone',
+    zone: 'Perfect Strike VIP Zone',
     description:
       'An exclusive bowling competition featuring experienced players competing for the highest total score.',
     participants: '12 Players',
@@ -77,10 +77,10 @@ export const tournaments = [
     image: 6,
   },
   {
-    name: 'Royal Bowling Grand Final',
+    name: 'Perfect Strike Bowling Grand Final',
     date: '2026-12-30',
     time: '19:30',
-    zone: 'Royal Tournament Arena',
+    zone: 'Perfect Strike Tournament Arena',
     description:
       'The final championship event of the season, bringing together leading players for a prestigious bowling competition.',
     participants: '16 Players',

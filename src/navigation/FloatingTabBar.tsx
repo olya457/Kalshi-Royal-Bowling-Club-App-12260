@@ -80,7 +80,7 @@ export function FloatingTabBar({
         <View style={[dock.icon, selected && tabBarStyle.activeIcon]}>
           <Icon
             size={24}
-            color={selected ? colors.green : colors.muted}
+            color={selected ? colors.accent : colors.muted}
             strokeWidth={selected ? 2.4 : 1.8}
           />
         </View>
