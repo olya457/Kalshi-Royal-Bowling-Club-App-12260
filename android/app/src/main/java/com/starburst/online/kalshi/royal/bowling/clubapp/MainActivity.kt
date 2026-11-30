@@ -1,4 +1,4 @@
-package com.kalshiroyalbowlingclubapp
+package com.starburst.online.kalshi.royal.bowling.clubapp
 
 import android.os.Bundle
 import com.swmansion.rnscreens.fragment.restoration.RNScreensFragmentFactory

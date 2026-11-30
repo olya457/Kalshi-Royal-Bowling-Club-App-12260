@@ -1,4 +1,4 @@
-package com.kalshiroyalbowlingclubapp
+package com.starburst.online.kalshi.royal.bowling.clubapp
 
 import android.app.Application
 import com.facebook.react.PackageList
